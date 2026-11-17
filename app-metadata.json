@@ -1,0 +1,13 @@
+{
+  "name": "FOSSBilling",
+  "source": "https://fossbilling.org/",
+  "docker_image": "fossbilling/fossbilling:0.8.9",
+  "version": "0.8.9",
+  "repository": "https://github.com/waskevin/tnas-app-fossbilling",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "FOSSBilling container application prepared for TerraMaster TOS",
+  "submission_status": "not_submitted"
+}
