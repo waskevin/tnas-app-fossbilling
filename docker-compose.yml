@@ -1,9 +1,6 @@
 services:
   fossbilling:
-    image: 
-fossbilling/fossbilling
-:
-0.8.9
+    image: fossbilling/fossbilling:0.8.9
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
