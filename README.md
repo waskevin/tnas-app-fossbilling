@@ -19,17 +19,18 @@ FOSSBilling 是一个可在自有 NAS 上运行的容器应用。
 
 镜像版本固定为 0.8.9，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
-## Docker 运行示例
+## Docker Compose 运行示例
 
 ```bash
-docker run -d --name fossbilling --restart unless-stopped -e TZ=Asia/Shanghai fossbilling/fossbilling:0.8.9
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Compose 部署同时运行 FOSSBilling 和 MariaDB；应用容器监听 80，TOS 映射为 10169。首次访问后，在安装向导中使用数据库主机 `mariadb`、数据库 `fossbilling`、用户 `fossbilling` 和配置的密码完成初始化。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- Compose named volume `fossbilling_data` 持久化应用配置、上传文件、主题和扩展。
+- Compose named volume `mariadb_data` 持久化数据库；`MARIADB_PASSWORD` 可通过环境变量覆盖。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 

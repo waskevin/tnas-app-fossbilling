@@ -4,3 +4,23 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+    ports:
+      - "10169:80"
+    volumes:
+      - fossbilling_data:/var/www/html
+    depends_on:
+      - mariadb
+  mariadb:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: fossbilling
+      MARIADB_USER: fossbilling
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:-fossbilling-db-password}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  fossbilling_data:
+  mariadb_data:
